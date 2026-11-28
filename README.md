@@ -13,6 +13,7 @@
 
 [![Web](https://img.shields.io/badge/Web-erickvargas.es-f59e0b?style=for-the-badge&logo=googlechrome&logoColor=white)](https://erickvargas.es)
 [![Erick Market](https://img.shields.io/badge/Live_demo-Erick_Market_%28trading%29-14b8a6?style=for-the-badge&logo=vercel&logoColor=white)](https://erick-market-2025.vercel.app)
+[![Pharma SAP](https://img.shields.io/badge/Live_demo-Pharma_SAP_console-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://pharma-sap.pages.dev)
 [![Altair](https://img.shields.io/badge/Demo_venta-Altair_templates-e11d48?style=for-the-badge&logo=vercel&logoColor=white)](https://altair-henna.vercel.app)
 [![Portfolio](https://img.shields.io/badge/Portfolio-adolfo--nine.vercel.app-0ea5e9?style=for-the-badge&logo=vercel&logoColor=white)](https://adolfo-nine.vercel.app)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Erick_Vargas-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/erick-vargas-ramos-1ab86b102)
@@ -122,6 +123,19 @@ Everything below this line can be verified by cloning it. That is the point.
 
 > The [README](https://github.com/erickorso/erick-market-2025#readme) walks through five real bugs found in it — a Postgres snapshot-isolation trap, a React render-timing one, and a client that could set its own price — each linked to the test that pins it.
 
+### Pharma SAP — one order, one row, and a replay of the path
+
+[repo](https://github.com/erickorso/pharma-sap) · [console](https://pharma-sap.pages.dev) · [API](https://pharma-sap.onrender.com)
+
+| | |
+|---|---|
+| **Problem** | A create against a slow ERP. The client retries, and the retry becomes a second order. A screen that invents a latency for every hop is the same kind of lie. |
+| **Approach** | The console is static. A lab bearer token gates the order. One `Idempotency-Key`, one Postgres row, `202` before SAP answers. Celery closes the transfer against a SAP-shaped mock. The replay prints a duration only when the browser measured it. The `X-Request-ID` on the card is the id in the API log and on the worker line. |
+| **Two shapes** | Local is Nginx and two APIs. Live is one Render container, Neon and Upstash. The switch only renames the boxes. The HTTP contract stays. |
+| **Stack** | React 19 · TypeScript · TanStack Query · Tailwind · FastAPI · Postgres · Redis · Celery · Playwright |
+
+> The [README](https://github.com/erickorso/pharma-sap#readme) has the contract, the two deploys, and the load numbers measured on Compose.
+
 ---
 
 ## Private work (case studies)
@@ -146,7 +160,7 @@ Most of my day-to-day product code lives in **private / NDA** repos. Public GitH
 | **Result** | Shipped and maintained production financial dashboards used by internal users. |
 | **Stack** | React · Next.js · TypeScript |
 
-> Proof of open engineering: **[Erick Market](https://github.com/erickorso/erick-market-2025)** (fullstack) · **[Adolfo](https://github.com/erickorso/adolfo)** (web) · **[Adolfo Mobile](https://github.com/erickorso/adolfo-mobile)** (Expo) · **[Yelena](https://github.com/erickorso/yelena-booking)** · live [adolfo-nine.vercel.app](https://adolfo-nine.vercel.app) · studio [erickvargas.es](https://erickvargas.es)
+> Proof of open engineering: **[Pharma SAP](https://github.com/erickorso/pharma-sap)** (edge + console) · **[Erick Market](https://github.com/erickorso/erick-market-2025)** (fullstack) · **[Adolfo](https://github.com/erickorso/adolfo)** (web) · **[Adolfo Mobile](https://github.com/erickorso/adolfo-mobile)** (Expo) · **[Yelena](https://github.com/erickorso/yelena-booking)** · live [adolfo-nine.vercel.app](https://adolfo-nine.vercel.app) · studio [erickvargas.es](https://erickvargas.es)
 
 ---
 
@@ -156,6 +170,7 @@ Most of my day-to-day product code lives in **private / NDA** repos. Public GitH
 |---|---|---|
 | **erickvargas.es** — mi web / studio (portfolio, pitch, obras) | Next.js 15 · Tailwind · canvas | **[erickvargas.es](https://erickvargas.es)** |
 | **VentaWeb CRM** — leads Maps, clientes, vault, facturas | Next.js 15 · Prisma · Neon | [live](https://ventaweb.vercel.app) |
+| **Pharma SAP** — one pharmaceutical order, idempotent create, outbox, SAP mock, step replay | React 19 · FastAPI · Neon · Upstash · Celery · Cloudflare Pages | [repo](https://github.com/erickorso/pharma-sap) · [console](https://pharma-sap.pages.dev) |
 | **Erick Market** — trading simulator: live quotes, local watchlist, portfolio, monthly league · **web + Android** | React 19 · **Expo / React Native** · Vercel serverless · **Neon PostgreSQL** · Auth0 | [repo](https://github.com/erickorso/erick-market-2025) · [live](https://erick-market-2025.vercel.app) |
 | **Yelena Booking** — clinic booking + light EHR · **outbox/cron**, idempotent booking, Calendar/Meet | Next.js 16 · Firebase · Vercel Blob · Zod · Playwright | [repo](https://github.com/erickorso/yelena-booking) · [live](https://yelena-booking.vercel.app) |
 | **Altair** — showcase 5 plantillas web para comercios locales (Madrid / Sanse) | Next.js · demos de venta | [live](https://altair-henna.vercel.app) |
@@ -196,6 +211,7 @@ Most of my day-to-day product code lives in **private / NDA** repos. Public GitH
 | 🌐 **Mi web** | **[erickvargas.es](https://erickvargas.es)** |
 | 💼 LinkedIn | [linkedin.com/in/erick-vargas-ramos-1ab86b102](https://linkedin.com/in/erick-vargas-ramos-1ab86b102) |
 | 🐙 GitHub | [github.com/erickorso](https://github.com/erickorso) |
+| 💊 Pharma SAP | [repo](https://github.com/erickorso/pharma-sap) · [console](https://pharma-sap.pages.dev) |
 | 📈 Erick Market | [repo](https://github.com/erickorso/erick-market-2025) · [live](https://erick-market-2025.vercel.app) |
 | 🩺 Yelena Booking | [repo](https://github.com/erickorso/yelena-booking) · [live](https://yelena-booking.vercel.app) |
 | 🧩 Altair demos | [altair-henna.vercel.app](https://altair-henna.vercel.app) |
