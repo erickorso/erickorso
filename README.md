@@ -12,6 +12,7 @@
 <br/>
 
 [![Web](https://img.shields.io/badge/Web-erickvargas.es-f59e0b?style=for-the-badge&logo=googlechrome&logoColor=white)](https://erickvargas.es)
+[![web-perf](https://img.shields.io/badge/web--perf-diagnóstico_gratis-0f766e?style=for-the-badge&logo=lighthouse&logoColor=white)](https://perf.erickvargas.es)
 [![Erick Market](https://img.shields.io/badge/Live_demo-Erick_Market_%28trading%29-14b8a6?style=for-the-badge&logo=vercel&logoColor=white)](https://erick-market-2025.vercel.app)
 [![Pharma SAP](https://img.shields.io/badge/Live_demo-Pharma_SAP_console-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://pharma-sap.pages.dev)
 [![Altair](https://img.shields.io/badge/Demo_venta-Altair_templates-e11d48?style=for-the-badge&logo=vercel&logoColor=white)](https://altair-henna.vercel.app)
@@ -108,6 +109,19 @@
 
 Everything below this line can be verified by cloning it. That is the point.
 
+### web-perf — diagnose a URL, then optimize it
+
+[repo](https://github.com/erickorso/web-perf) · [live](https://perf.erickvargas.es)
+
+| | |
+|---|---|
+| **Problem** | A slow or unstable site is usually guessed at: a Lighthouse screenshot, no headers, no cache story, no field data. |
+| **Approach** | One URL in: response headers, mobile Lighthouse, network timings, CDN/cache state, and CrUX when a key and a sample exist. Missing field data is reported as missing — never invented. |
+| **Result** | A readable report plus PDF/JSON. This is the same method behind the free diagnosis on [erickvargas.es](https://erickvargas.es). |
+| **Stack** | TypeScript · Vite · React · Lighthouse · Puppeteer · Vercel Functions |
+
+
+
 ### Erick Market — trading simulator: web + React Native, one domain layer
 
 [repo](https://github.com/erickorso/erick-market-2025) · [live](https://erick-market-2025.vercel.app)
@@ -169,6 +183,7 @@ Most of my day-to-day product code lives in **private / NDA** repos. Public GitH
 | Project | Stack | Link |
 |---|---|---|
 | **erickvargas.es** — mi web / studio (portfolio, pitch, obras) | Next.js 15 · Tailwind · canvas | **[erickvargas.es](https://erickvargas.es)** |
+| **web-perf** — diagnóstico de una URL: Lighthouse, red, CDN, CrUX | TypeScript · Vite · Vercel | [repo](https://github.com/erickorso/web-perf) · [live](https://perf.erickvargas.es) |
 | **VentaWeb CRM** — leads Maps, clientes, vault, facturas | Next.js 15 · Prisma · Neon | [live](https://ventaweb.vercel.app) |
 | **Pharma SAP** — one pharmaceutical order, idempotent create, outbox, SAP mock, step replay | React 19 · FastAPI · Neon · Upstash · Celery · Cloudflare Pages | [repo](https://github.com/erickorso/pharma-sap) · [console](https://pharma-sap.pages.dev) |
 | **Erick Market** — trading simulator: live quotes, local watchlist, portfolio, monthly league · **web + Android** | React 19 · **Expo / React Native** · Vercel serverless · **Neon PostgreSQL** · Auth0 | [repo](https://github.com/erickorso/erick-market-2025) · [live](https://erick-market-2025.vercel.app) |
